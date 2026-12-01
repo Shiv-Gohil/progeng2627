@@ -97,27 +97,37 @@ void find_words(const std::vector<std::string>& grid, const std::vector<std::str
 
 
 int main(){
-	std::vector<std::string> grid = {"xappleg","dzeazkg","zwazzbx","dxnqzoy","qyueytp","pythtyg"};
-	std::vector<std::string> words = {"peanut","bot","mango","apple","cinnamon"};
-	std::vector<std::string> expected_solution = {"#apple#","##e####","##a##b#","##n##o#","##u##t#","##t####"};
-	std::vector<std::string> expected_not_found = {"mango","cinnamon"};
-
-	std::vector<std::string> solution;
-	std::vector<std::string> not_found;
-	find_words(grid, words, solution, not_found);
-
-	if(solution == expected_solution && not_found == expected_not_found){
-		std::cout << "test passed" << std::endl;
+	// Test 1: spec example
+	std::vector<std::string> grid1 = {"xappleg","dzeazkg","zwazzbx","dxnqzoy","qyueytp","pythtyg"};
+	std::vector<std::string> words1 = {"peanut","bot","mango","apple","cinnamon"};
+	std::vector<std::string> expected_solution1 = {"#apple#","##e####","##a##b#","##n##o#","##u##t#","##t####"};
+	std::vector<std::string> expected_not_found1 = {"mango","cinnamon"};
+	std::vector<std::string> solution1;
+	std::vector<std::string> not_found1;
+	find_words(grid1, words1, solution1, not_found1);
+	if(solution1 == expected_solution1 && not_found1 == expected_not_found1){
+		std::cout << "test 1 passed" << std::endl;
 	}
 	else {
-		std::cout << "test failed" << std::endl;
+		std::cout << "test 1 failed" << std::endl;
 	}
 
-	for(int i = 0; i < solution.size(); i++){
-		std::cout << solution[i] << std::endl;
+	// Test 2: two words in the same row
+	std::vector<std::string> grid2 = {"zapplexyzwxbotyz"};
+	std::vector<std::string> words2 = {"bot","apple"};
+	std::vector<std::string> expected_solution2 = {"#apple#####bot##"};
+	std::vector<std::string> expected_not_found2 = {};
+	std::vector<std::string> solution2;
+	std::vector<std::string> not_found2;
+	find_words(grid2, words2, solution2, not_found2);
+	if(solution2 == expected_solution2 && not_found2 == expected_not_found2){
+		std::cout << "test 2 passed" << std::endl;
 	}
-	for(int i = 0; i < not_found.size(); i++){
-		std::cout << not_found[i] << std::endl;
+	else {
+		std::cout << "test 2 failed" << std::endl;
+	}
+	for(int i = 0; i < solution2.size(); i++){
+		std::cout << solution2[i] << std::endl;
 	}
 	return 0;
 }
